@@ -42,14 +42,14 @@ Create your key first. Open https://aistudio.google.com/apikey, sign in, click *
 
 On your phone, open https://hisaab.programmersingh.dev/app/. The setup screen asks for your key, then asks the Gemini API which free models with function calling your key can use and lists them. Pick **Gemini 3.8 Flash** and tap **Start chatting**.
 
-If you have a laptop, run your own copy too. You'll edit it from step 6. Download the codelab code and unzip it.
+If you have a laptop, run your own copy too. You'll edit it from step 6. Download the starter code and unzip it.
 
-<button>[Download starter code](https://github.com/theprogrammersingh/codelabs/archive/refs/heads/main.zip)</button>
+<button>[Download starter code](starter.zip)</button>
 
-Copy the starter somewhere you'll work, install the pinned dependencies and start the dev server:
+Move the unzipped folder somewhere you'll work, install the pinned dependencies and start the dev server:
 
 ```bash
-cp -r codelabs-main/gemini-function-calling/starter ~/hisaab
+mv ~/Downloads/gemini-function-calling-starter ~/hisaab
 cd ~/hisaab
 npm ci
 npm run dev
@@ -234,7 +234,7 @@ How much did I spend on food?
 The trace now shows one `getSummary` call, and the answer matches the **Expenses** tab. Try "What did I spend yesterday?" and check the `date` argument the model sent.
 
 <aside class="positive">
-Fell behind? The finished code is in the <code>solution/</code> folder of the download. From the unzipped <code>codelabs-main/gemini-function-calling</code> folder, run <code>diff -ru starter/src solution/src</code> to see every change, or copy <code>solution/src</code> over your <code>src</code> and carry on.
+Fell behind? Download <a href="solution.zip">the finished code</a> and unzip it. Run <code>diff -ru ~/hisaab/src ~/Downloads/gemini-function-calling-solution/src</code> to see every change, or copy its <code>src</code> over yours and carry on.
 </aside>
 
 ## Give the result a card
