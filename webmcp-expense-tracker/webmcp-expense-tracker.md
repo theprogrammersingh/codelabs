@@ -43,12 +43,12 @@ Duration: 0:02:00
 
 Download the starter and unzip it.
 
-<button>[Download starter code](https://github.com/theprogrammersingh/codelabs/archive/refs/heads/main.zip)</button>
+<button>[Download starter code](starter.zip)</button>
 
-Copy the starter folder somewhere you'll work and `cd` into it:
+Move the unzipped folder somewhere you'll work and `cd` into it:
 
 ```bash
-cp -r codelabs-main/webmcp-expense-tracker/starter ~/expense-tracker
+mv ~/Downloads/webmcp-expense-tracker-starter ~/expense-tracker
 cd ~/expense-tracker
 ```
 
@@ -624,7 +624,7 @@ await convertViaFrame(20, "EUR", "USD")
 You should get `21.74`.
 
 <aside class="positive">
-Fell behind? The finished code is in the <code>solution/</code> folder of the download. Copy it over your working folder and carry on.
+Fell behind? Download <a href="solution.zip">the finished code</a>, unzip it and copy its files over your working folder, then carry on.
 </aside>
 
 ## Push and run the same prompt again
