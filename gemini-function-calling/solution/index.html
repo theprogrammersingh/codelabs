@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Hisaab · An expense tracker whose AI agent has hands</title>
+    <meta
+      name="description"
+      content="Hisaab is a free, open-source PWA expense tracker with an AI agent that calls the app's own functions. Bring your own free Gemini key, or run a small model on your device with no internet (beta)."
+    />
+    <link rel="canonical" href="https://hisaab.programmersingh.dev/" />
+    <meta
+      name="theme-color"
+      content="#14161A"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#FFFFFF"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/NotoSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/NotoSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hisaab" />
+    <meta
+      property="og:title"
+      content="Hisaab · An expense tracker whose AI agent has hands"
+    />
+    <meta
+      property="og:description"
+      content="Chat to add, find and delete expenses. The AI picks the app's functions; your browser runs them. Your own free Gemini key, or fully offline."
+    />
+    <meta property="og:url" content="https://hisaab.programmersingh.dev/" />
+    <meta
+      property="og:image"
+      content="https://hisaab.programmersingh.dev/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hisaab: give your app hands" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Hisaab · An expense tracker whose AI agent has hands"
+    />
+    <meta
+      name="twitter:description"
+      content="Chat to add, find and delete expenses. The AI picks the app's functions; your browser runs them. Your own free Gemini key, or fully offline."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hisaab.programmersingh.dev/og.png"
+    />
+
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hisaab",
+        "url": "https://hisaab.programmersingh.dev/",
+        "description": "A mobile-first PWA expense tracker with an AI agent that calls the app's own functions. Bring your own free Gemini API key, or run a small model on your device with no internet (beta).",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. WebGPU recommended for offline mode.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Simar Preet Singh" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Hisaab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hisaab is a free, open-source expense tracker that runs entirely in your browser, with an AI agent you chat with to add, find and delete expenses. It is the teaching app for the \"Hisaab: Give Your App Hands\" Build Zone at DevFest Nepal 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is function calling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Function calling lets an AI model ask an app to run one of the app's own functions, such as addExpense, with arguments the model fills in. The model never runs code itself: the app checks the arguments, does the work and sends the result back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the agent decide which function to call?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every function comes with a name, a description and its parameters, and the model picks the one whose description best fits your message. The app runs it, returns the result to the model, and repeats for up to six steps until the model answers in words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my API key safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your Gemini key is stored only in your browser's local storage and is sent only to Google's Gemini API, never to any other server. Anyone with access to your browser can read it, so use a free key from AI Studio that you don't use anywhere else."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After your first visit the app opens with no internet, and once you download the offline model the agent itself runs on your device, even in airplane mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which model runs offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FunctionGemma 270M, fine-tuned for Hisaab's tools (programmersingh/hisaab-functiongemma), runs in a Web Worker with Transformers.js, on WebGPU when available and WebAssembly otherwise. It is in beta: only partly trained so far, so it makes lots of mistakes. It downloads only when you tap Download: about 450 MB."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Hisaab home">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <path
+            d="M32 9v6"
+            stroke="var(--tie-blue)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <circle
+            class="robot-dot"
+            cx="32"
+            cy="7"
+            r="3.5"
+            fill="var(--code-amber)"
+          />
+          <rect
+            x="9"
+            y="15"
+            width="46"
+            height="38"
+            rx="13"
+            fill="var(--surface-raised)"
+            stroke="var(--tie-blue)"
+            stroke-width="3"
+          />
+          <path
+            d="M5 30v8M59 30v8"
+            stroke="var(--tie-blue)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <rect
+            class="robot-eye"
+            x="20"
+            y="27"
+            width="7"
+            height="10"
+            rx="3.5"
+            fill="var(--ink)"
+          />
+          <rect
+            class="robot-eye"
+            x="37"
+            y="27"
+            width="7"
+            height="10"
+            rx="3.5"
+            fill="var(--ink)"
+          />
+          <path
+            d="M26 44h12"
+            stroke="var(--ink)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>Hisaab</span>
+      </a>
+      <a class="btn btn-primary" href="./app/">Open the app</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="label">DevFest Nepal 2026 · Build Zone</p>
+        <h1>An expense tracker whose AI agent has hands</h1>
+        <p class="lead">
+          Hisaab (<span lang="ne">हिसाब</span>, “keeping account”) is a
+          phone-first app where you chat to add, find and delete expenses. The
+          AI decides which of the app's own functions to call, your browser runs
+          them, and you can see every call.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./app/">Open the app</a>
+          <a class="btn" href="https://github.com/theprogrammersingh/hisaab"
+            >Read the code on GitHub</a
+          >
+        </div>
+        <p class="small muted">
+          Free and open source. Bring your own free Gemini key, or run fully
+          offline on your device.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>You ask</h3>
+            <p>“I paid 120 for a bus yesterday.”</p>
+          </li>
+          <li>
+            <h3>The model decides</h3>
+            <p>
+              It reads the function descriptions and asks the app to run one:
+            </p>
+            <pre
+              class="code"
+            ><code><span class="fn">addExpense</span>({ amount: 120, category: "travel", note: "Bus", date: "2026-12-04" })</code></pre>
+          </li>
+          <li>
+            <h3>The browser acts</h3>
+            <p>
+              The app checks the arguments, saves the expense, and sends the
+              result back. Risky actions like deleting wait for your “Yes”.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="brains">
+        <h2 id="brains">Two brains, one loop</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Gemini, online</h3>
+            <p>
+              Your browser sends the conversation straight to Google's Gemini
+              API with your own free key. No server in between, and nobody else
+              pays for it.
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              FunctionGemma, on your device <span class="beta">Beta</span>
+            </h3>
+            <p>
+              Download the model once and the same tools, prompt and loop run
+              with no internet at all, in a Web Worker with Transformers.js.
+              It's only partly trained so far, so it makes lots of mistakes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq">
+        <h2 id="faq">Questions people ask</h2>
+        <div class="faq">
+          <h3>What is Hisaab?</h3>
+          <p>
+            Hisaab is a free, open-source expense tracker that runs entirely in
+            your browser, with an AI agent you chat with to add, find and delete
+            expenses. It is the teaching app for the “Hisaab: Give Your App
+            Hands” Build Zone at DevFest Nepal 2026.
+          </p>
+          <h3>What is function calling?</h3>
+          <p>
+            Function calling lets an AI model ask an app to run one of the app's
+            own functions, such as <code>addExpense</code>, with arguments the
+            model fills in. The model never runs code itself: the app checks the
+            arguments, does the work and sends the result back.
+          </p>
+          <h3>How does the agent decide which function to call?</h3>
+          <p>
+            Every function comes with a name, a description and its parameters,
+            and the model picks the one whose description best fits your
+            message. The app runs it, returns the result to the model, and
+            repeats for up to six steps until the model answers in words.
+          </p>
+          <h3>Is my API key safe?</h3>
+          <p>
+            Your Gemini key is stored only in your browser's local storage and
+            is sent only to Google's Gemini API, never to any other server.
+            Anyone with access to your browser can read it, so use a free key
+            from AI Studio that you don't use anywhere else.
+          </p>
+          <h3>Does it work offline?</h3>
+          <p>
+            Yes. After your first visit the app opens with no internet, and once
+            you download the offline model the agent itself runs on your device,
+            even in airplane mode.
+          </p>
+          <h3>Which model runs offline?</h3>
+          <p>
+            FunctionGemma 270M, fine-tuned for Hisaab's tools
+            (<code>programmersingh/hisaab-functiongemma</code>), runs in a Web
+            Worker with Transformers.js, on WebGPU when available and
+            WebAssembly otherwise. It is in beta: only partly trained so far, so
+            it makes lots of mistakes. It downloads only when you tap Download:
+            about 450 MB.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="data">
+        <h2 id="data">What leaves your device</h2>
+        <ul class="facts">
+          <li>
+            Your expenses, Studio settings and Gemini key are stored only in
+            this browser's local storage.
+          </li>
+          <li>
+            In Gemini mode, the conversation, including any expenses the agent
+            lists, is sent to Google's Gemini API under your own key.
+          </li>
+          <li>In On-device mode, nothing leaves your device.</li>
+          <li>No accounts, analytics, cookies or third-party scripts.</li>
+          <li>
+            Publishing an app like this with one shared key? Move the key to a
+            server route; only <code>gemini-brain.ts</code> changes. The code
+            walkthrough in the repository shows how.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <picture>
+        <source
+          srcset="%BASE_URL%bpn/bpn-horizontal-on-light.svg"
+          media="(prefers-color-scheme: light)"
+        />
+        <img
+          src="%BASE_URL%bpn/bpn-horizontal-on-dark.svg"
+          alt="Be Programming Nerd"
+          width="168"
+          height="34"
+          loading="lazy"
+        />
+      </picture>
+      <p class="tagline">succeed &amp; help others succeed</p>
+      <p class="small muted">
+        Built for the Build Zone at DevFest Nepal 2026 (GDG Kathmandu).
+        <a href="https://github.com/theprogrammersingh/hisaab"
+          >Source on GitHub</a
+        >
+        · MIT licence.
+      </p>
+    </footer>
+
+    <script>
+      if ("%MODE%" === "production" && "serviceWorker" in navigator) {
+        addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("sw.js", { updateViaCache: "none" })
+            .catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

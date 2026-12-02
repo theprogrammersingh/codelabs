@@ -1,0 +1,117 @@
+/* Settings: stacked cards, a segmented brain switch, and the credits footer at the end. */
+.settings {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+.card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+.card > button {
+  justify-self: start;
+}
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 700 14px/20px var(--font-sans);
+  cursor: pointer;
+  transition:
+    background var(--medium) var(--ease),
+    color var(--medium) linear,
+    transform var(--fast) var(--spring);
+}
+.segmented button:active {
+  transform: scale(0.96);
+}
+.segmented button[aria-checked="true"] {
+  background: var(--tie-blue);
+  color: var(--on-tie-blue);
+}
+.segmented button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.downloaded {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+.ok {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--success);
+}
+.failed {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  margin-top: var(--space-2);
+}
+.failed p {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--danger);
+  font-size: 14px;
+}
+.offlineAction {
+  margin-top: var(--space-3);
+}
+.note {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  margin: var(--space-2) 0;
+}
+.warn {
+  color: var(--warning);
+  margin: var(--space-2) 0;
+}
+.footer {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.credit {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.footer img {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+.credit a img {
+  height: 40px;
+}
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

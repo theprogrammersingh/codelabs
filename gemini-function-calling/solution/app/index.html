@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Hisaab app · Chat with your expense tracker's AI agent</title>
+    <meta
+      name="description"
+      content="Add, find and delete expenses by chatting with an AI agent that calls the app's own functions. Uses your own free Gemini key, or a small model on your device with no internet (beta)."
+    />
+    <link rel="canonical" href="https://hisaab.programmersingh.dev/app/" />
+    <meta
+      name="theme-color"
+      content="#14161A"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#FFFFFF"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hisaab" />
+    <meta name="application-name" content="Hisaab" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/NotoSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hisaab" />
+    <meta
+      property="og:title"
+      content="Hisaab app · Chat with your expense tracker's AI agent"
+    />
+    <meta
+      property="og:description"
+      content="An expense tracker whose AI agent calls the app's own functions. Your own free Gemini key, or fully offline on your device."
+    />
+    <meta property="og:url" content="https://hisaab.programmersingh.dev/app/" />
+    <meta
+      property="og:image"
+      content="https://hisaab.programmersingh.dev/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Hisaab app · Chat with your expense tracker's AI agent"
+    />
+    <meta
+      name="twitter:description"
+      content="An expense tracker whose AI agent calls the app's own functions. Your own free Gemini key, or fully offline on your device."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hisaab.programmersingh.dev/og.png"
+    />
+
+    <!-- The skeleton paints instantly from the cached shell, before React loads. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #14161a;
+      }
+      @media (prefers-color-scheme: light) {
+        html,
+        body {
+          background: #ffffff;
+        }
+        .sk-bar,
+        .sk-bubble {
+          background: #f3f6f9 !important;
+          border-color: #dce3ea !important;
+        }
+      }
+      .sk {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: 56px 1fr 72px;
+      }
+      .sk-bar {
+        background: #14161a;
+        border-bottom: 1px solid #2c313a;
+      }
+      .sk-bar:last-child {
+        border-bottom: 0;
+        border-top: 1px solid #2c313a;
+      }
+      .sk-body {
+        padding: 24px 16px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+      }
+      .sk-bubble {
+        height: 44px;
+        border-radius: 12px;
+        background: #1d2026;
+        border: 1px solid #2c313a;
+      }
+      .sk-bubble:nth-child(1) {
+        width: 55%;
+        justify-self: end;
+      }
+      .sk-bubble:nth-child(2) {
+        width: 75%;
+        height: 68px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="sk" aria-hidden="true">
+        <div class="sk-bar"></div>
+        <div class="sk-body">
+          <div class="sk-bubble"></div>
+          <div class="sk-bubble"></div>
+        </div>
+        <div class="sk-bar"></div>
+      </div>
+    </div>
+    <noscript
+      >Hisaab needs JavaScript to run the agent.
+      <a href="../">Read about Hisaab</a>.</noscript
+    >
+    <script>
+      // Chrome, Edge, Brave and Samsung Internet can fire this before the app loads; keep it for the Install button.
+      addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.__installPrompt = e;
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

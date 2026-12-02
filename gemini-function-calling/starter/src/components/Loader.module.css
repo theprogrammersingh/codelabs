@@ -1,0 +1,66 @@
+/* Loader: robot, three typing dots and one rotating status line. Pure CSS animation. */
+.loader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  animation: fade-in var(--medium) var(--ease);
+}
+.line {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+  animation: fade-up var(--medium) var(--ease);
+}
+.dots {
+  display: inline-flex;
+  gap: 4px;
+  height: 8px;
+  align-items: center;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  animation: typing 1s infinite ease-in-out;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ring {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex: none;
+}
+.ring circle {
+  transition: stroke-dashoffset var(--slow) var(--ease);
+}
+.robot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}

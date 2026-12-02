@@ -1,0 +1,44 @@
+/* Slim bars under the header, matching the offline banner. Buttons wrap under the text on narrow phones. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-raised);
+  font-size: 14px;
+  line-height: 20px;
+  animation: drop-in var(--medium) var(--ease);
+}
+.text {
+  flex: 1 1 220px;
+}
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+.actions :global(.btn) {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: 14px;
+}
+.accent {
+  color: var(--tie-blue-text);
+  flex: none;
+}
+.ok {
+  color: var(--success);
+  flex: none;
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
