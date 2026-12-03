@@ -18,7 +18,7 @@ AI agents can already use websites by reading the DOM and clicking buttons. That
 
 A personal expense tracker in plain HTML, CSS and JS. It stores expenses in `localStorage` and exposes them to agents as WebMCP tools. It also embeds a separate currency converter page in an iframe. The converter has its own tools, and the tracker calls them to log expenses paid in other currencies.
 
-You'll deploy the plain starter to GitHub Pages first and time ChatGPT doing a small task on it the hard way, by looking at screenshots and clicking. Then you'll add the tools, push again and run the exact same prompt. The difference is the point of this codelab.
+You'll deploy the plain starter to GitHub Pages first and time ChatGPT doing a small task on it the hard way, by looking at screenshots and clicking. Then you'll add the tools, push again and run the exact same prompt. On free ChatGPT you'll run the tools yourself with an inspector extension instead. The difference is the point of this codelab.
 
 ### What you'll learn
 
@@ -32,9 +32,9 @@ You'll deploy the plain starter to GitHub Pages first and time ChatGPT doing a s
 - A GitHub account, and `git` on your machine
 - Python 3 or Node.js, only to run a local web server
 - A code editor
-- The ChatGPT desktop app
+- The ChatGPT desktop app on a paid plan. The free plan's model can't use site tools. On free ChatGPT, check your tools with the [Model Context Tool Inspector](https://chromewebstore.google.com/detail/webmcp-model-context-tool/gbpdfapgefenggkahomfgkhfehlcenpd) Chrome extension instead.
 - A stopwatch, your phone is fine
-- Optional: Chrome 149 or later, to test the tools locally
+- Chrome 155 or later. You need it for the inspector extension. Otherwise it's optional, for testing the tools locally.
 
 No frameworks, no build step, no npm install.
 
@@ -146,6 +146,8 @@ When ChatGPT sends its final reply, stop the stopwatch and write down two things
 <aside class="positive">
 This run can take a while. Read the next step while it works.
 </aside>
+
+On free ChatGPT, skip the stopwatch and look at what an agent would get from the page instead. Install the [Model Context Tool Inspector](https://chromewebstore.google.com/detail/webmcp-model-context-tool/gbpdfapgefenggkahomfgkhfehlcenpd) extension. Then turn on `about:flags#enable-webmcp-testing` in Chrome 155 or later and relaunch. Open your live URL and click the extension's icon in the toolbar to open its side panel. The **WebMCP Tools** table is empty. That's the baseline: an agent has nothing to call, so it falls back on screenshots and clicks. The extension has no production-level security boundaries, so turn it off when you aren't using it.
 
 ## How WebMCP works
 Duration: 0:03:00
@@ -315,7 +317,7 @@ A few choices worth pointing out:
 Reload http://localhost:8080 and open DevTools. You'll see one of the two log lines, depending on your browser. The form still works the same either way.
 
 <aside class="positive">
-To see real tools locally, use Chrome 149 or later and turn on <code>about:flags#enable-webmcp-testing</code>, then relaunch. The console should print "WebMCP tools registered."
+To see real tools locally, use Chrome 155 or later and turn on <code>about:flags#enable-webmcp-testing</code>, then relaunch. The console should print "WebMCP tools registered."
 </aside>
 
 ## Build the currency converter
@@ -658,6 +660,27 @@ Watch what's different this time:
 Stop the stopwatch at the final reply and compare it with your first run: total time, and whether the EUR expense came out right.
 
 If the agent ignores your tools and starts clicking around the UI again, check two things. First, that the live site is serving your latest commit. Second, your descriptions. Vague descriptions are the most common reason an agent doesn't pick a tool.
+
+### Check it with the inspector instead
+
+On free ChatGPT, run the tools yourself. Open your live URL in Chrome with the flag on, then open the inspector side panel. The **WebMCP Tools** table should list `add-expense`, `list-expenses`, `get-spending-summary`, `delete-expense` and `add-foreign-expense`. The converter's `convert-currency` and `list-currencies` show up too, tagged with the iframe's frame id.
+
+Pick `add-foreign-expense` in the **Tool** dropdown, paste this into **Input Arguments** and click **Execute Tool**:
+
+```json
+{ "title": "Lunch", "amount": 15, "currency": "EUR", "category": "food" }
+```
+
+The result appears under the button, and `Lunch (15 EUR)` shows up in the page's list at 16.30 USD. That title only comes from `add-foreign-expense`, so the conversion went through the converter's tool in the iframe.
+
+To clean up, run `list-expenses` with `{}` and copy the lunch's id. Then run `delete-expense` with `{ "id": "ID_FROM_LIST_EXPENSES" }` and the row disappears.
+
+To have a model drive the tools, get a free key from [Google AI Studio](https://aistudio.google.com/apikey) and click **Set Gemini API key** in the side panel. The tab already has your site open, so drop the "Go to" part of the prompt and send this in **User Prompt**:
+
+```text
+Add these expenses: coffee for 4.50 USD (food), a metro card for 12 USD (transport), and lunch for 15 EUR (food).
+Then delete all three.
+```
 
 ## Wrap up
 Duration: 0:02:00
